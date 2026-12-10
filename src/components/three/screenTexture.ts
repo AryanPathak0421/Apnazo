@@ -8,6 +8,8 @@ const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: num
 }
 
 const glyphs: P[] = [
+  // grocery basket
+  (c, x, y) => { c.beginPath(); c.moveTo(x - 24, y - 2); c.lineTo(x + 24, y - 2); c.lineTo(x + 18, y + 20); c.lineTo(x - 18, y + 20); c.closePath(); c.stroke(); c.beginPath(); c.arc(x, y - 2, 14, Math.PI, 0); c.stroke() },
   // shop bag
   (c, x, y) => { rr(c, x - 22, y - 12, 44, 38, 8); c.stroke(); c.beginPath(); c.arc(x, y - 12, 13, Math.PI, 0); c.stroke() },
   // food plate
@@ -16,13 +18,13 @@ const glyphs: P[] = [
   (c, x, y) => { c.beginPath(); c.moveTo(x - 20, y + 22); c.lineTo(x + 8, y - 6); c.stroke(); c.beginPath(); c.arc(x + 14, y - 14, 13, 0.6, Math.PI * 2 - 0.9); c.stroke() },
   // rental box
   (c, x, y) => { rr(c, x - 22, y - 16, 44, 36, 7); c.stroke(); c.beginPath(); c.moveTo(x - 22, y - 2); c.lineTo(x + 22, y - 2); c.stroke(); c.beginPath(); c.moveTo(x, y - 2); c.lineTo(x, y + 20); c.stroke() },
-  // basket
-  (c, x, y) => { c.beginPath(); c.moveTo(x - 24, y - 2); c.lineTo(x + 24, y - 2); c.lineTo(x + 18, y + 20); c.lineTo(x - 18, y + 20); c.closePath(); c.stroke(); c.beginPath(); c.arc(x, y - 2, 14, Math.PI, 0); c.stroke() },
+  // daily bottle / carton
+  (c, x, y) => { rr(c, x - 14, y - 8, 28, 32, 6); c.stroke(); c.beginPath(); c.moveTo(x - 10, y - 8); c.lineTo(x - 6, y - 18); c.lineTo(x + 6, y - 18); c.lineTo(x + 10, y - 8); c.stroke() },
 ]
 
 const cats = [
-  { l: 'Shop', c: '#1f5cff' }, { l: 'Food', c: '#ff7a00' }, { l: 'Services', c: '#0f9bd8' },
-  { l: 'Rent', c: '#e0475b' }, { l: 'Daily', c: '#12b886' },
+  { l: 'Grocery', c: '#12b886' }, { l: 'Shop', c: '#1f5cff' }, { l: 'Food', c: '#ff7a00' },
+  { l: 'Services', c: '#0f9bd8' }, { l: 'Rent', c: '#e0475b' }, { l: 'Daily', c: '#0ca678' },
 ]
 
 export function drawAppScreen(canvas: HTMLCanvasElement) {
@@ -67,7 +69,7 @@ export function drawAppScreen(canvas: HTMLCanvasElement) {
   c.beginPath(); c.moveTo(95, 241); c.lineTo(106, 252); c.stroke()
   c.fillStyle = '#7b87a3'
   c.font = '500 28px "Inter Variable", Inter, sans-serif'
-  c.fillText('Search shops, food, services', 128, 242)
+  c.fillText('Search groceries, food, services', 128, 242)
 
   c.fillStyle = '#fff'
   c.font = '700 26px "Sora Variable", Sora, sans-serif'

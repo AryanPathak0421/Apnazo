@@ -25,7 +25,7 @@ export default function FinalCTA() {
       <div className="container-x relative text-center">
         <div className="mb-6"><ComingSoon light /></div>
         <div id="cta-title"><SplitHeading text={'Your Everyday World\nStarts Here.'} className="h-display mx-auto max-w-4xl" /></div>
-        <Reveal delay={0.1}><p className="mx-auto mt-7 max-w-xl text-lg text-white/75">Discover a connected world of shopping, food, services, rentals and daily needs with Apnazo.</p></Reveal>
+        <Reveal delay={0.1}><p className="mx-auto mt-7 max-w-xl text-lg text-white/75">Discover a connected world of fresh groceries, local shopping, food, services and rentals with Apnazo.</p></Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Button size="lg" variant="primary" arrow onClick={() => scrollToId('services')}>Explore Apnazo</Button>
           <Button size="lg" variant="outlineLight" href={siteConfig.partnerUrl}>Become a Partner</Button>

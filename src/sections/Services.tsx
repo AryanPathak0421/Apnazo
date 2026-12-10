@@ -1,7 +1,7 @@
 import { ComingSoon } from '../components/ui/ComingSoon'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ShoppingBasket } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { services, type Service } from '../data/content'
+import { services, groceryCategories, type Service } from '../data/content'
 import { SplitHeading, Reveal } from '../components/ui/Reveal'
 import { Photo } from '../components/ui/Photo'
 import { Tilt } from '../components/ui/Tilt'
@@ -124,6 +124,63 @@ export default function Services() {
         <ul className="mt-14 grid gap-5 lg:grid-cols-12 lg:gap-6">
           {services.map((s, i) => <Card key={s.key} s={s} i={i} />)}
         </ul>
+
+        <motion.div
+          className="relative mt-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#062b26] via-[#0a3a33] to-navy-900 p-7 text-white shadow-[0_24px_60px_-34px_rgba(10,31,82,.45)] sm:p-10"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+          transition={{ duration: 0.85, ease }}
+        >
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
+          <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-[.14em] text-white backdrop-blur-sm">
+                <ShoppingBasket className="h-3.5 w-3.5 text-emerald-300" /> Grocery Delivery
+                <ComingSoon light className="!px-2 !py-0.5 !text-[9px]" />
+              </span>
+              <h3 className="mt-5 text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+                Fresh Groceries From Your Neighbourhood Stores.
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+                From farm-fresh fruits and vegetables to dairy, atta, rice, spices and household essentials — get everything your kitchen needs from trusted local kirana stores and supermarkets.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Grocery categories">
+                {groceryCategories.map((cat) => (
+                  <li key={cat} className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm sm:text-sm">
+                    {cat}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7">
+                <button
+                  type="button"
+                  onClick={() => scrollToService('daily')}
+                  className="group/cta inline-flex items-center gap-2 font-display text-sm font-semibold text-white"
+                  data-cursor="hover"
+                >
+                  Explore Grocery &amp; Daily
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy-900 transition-all duration-300 group-hover/cta:rotate-45 group-hover/cta:scale-110 group-hover/cta:bg-coral-500 group-hover/cta:text-white">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-5">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/15">
+                <div className={`h-full ${zoom}`}><Photo name="shop" alt="Fresh vegetables and fruit arranged on grocery shelves" sizes="(min-width: 1024px) 20vw, 45vw" /></div>
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">Fresh Produce</span>
+              </div>
+              <div className="group relative mt-5 aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/15 sm:mt-7">
+                <div className={`h-full ${zoom}`}><Photo name="shop-aisle" alt="A supermarket aisle stocked with fresh groceries and everyday household products" sizes="(min-width: 1024px) 20vw, 45vw" /></div>
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">Kirana &amp; Staples</span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

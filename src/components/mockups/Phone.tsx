@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Search, ShoppingBag, UtensilsCrossed, Wrench, PackageOpen, ShoppingBasket, ChevronRight, Check, MapPin, Store, Home, User, Heart, Clock } from 'lucide-react'
+import { Search, ShoppingBag, UtensilsCrossed, Wrench, PackageOpen, ShoppingBasket, Milk, ChevronRight, Check, MapPin, Store, Home, User, Heart, Clock } from 'lucide-react'
 
 /** Decorative CSS phone used in storytelling sections. Purely illustrative. */
 export function PhoneFrame({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -14,8 +14,8 @@ export function PhoneFrame({ children, className = '' }: { children: ReactNode; 
 }
 
 const cats = [
-  { l: 'Shop', i: ShoppingBag, c: 'bg-electric-500' }, { l: 'Food', i: UtensilsCrossed, c: 'bg-coral-500' }, { l: 'Services', i: Wrench, c: 'bg-sky-500' },
-  { l: 'Rent', i: PackageOpen, c: 'bg-rose-500' }, { l: 'Daily', i: ShoppingBasket, c: 'bg-emerald-500' },
+  { l: 'Grocery', i: ShoppingBasket, c: 'bg-emerald-500' }, { l: 'Shop', i: ShoppingBag, c: 'bg-electric-500' }, { l: 'Food', i: UtensilsCrossed, c: 'bg-coral-500' },
+  { l: 'Services', i: Wrench, c: 'bg-sky-500' }, { l: 'Rent', i: PackageOpen, c: 'bg-rose-500' }, { l: 'Daily', i: Milk, c: 'bg-teal-600' },
 ]
 
 function Header({ title }: { title?: string }) {
@@ -28,7 +28,7 @@ function Header({ title }: { title?: string }) {
       {title ? (
         <p className="mt-[6%] font-display text-[clamp(.7rem,1.9vw,1rem)] font-bold">{title}</p>
       ) : (
-        <div className="mt-[6%] flex items-center gap-2 rounded-xl bg-white px-3 py-[3.2%] text-[clamp(.5rem,1.3vw,.72rem)] text-muted"><Search className="h-[1.4em] w-[1.4em]" />Search shops, food, services</div>
+        <div className="mt-[6%] flex items-center gap-2 rounded-xl bg-white px-3 py-[3.2%] text-[clamp(.5rem,1.3vw,.72rem)] text-muted"><Search className="h-[1.4em] w-[1.4em]" />Search groceries, food, services</div>
       )}
     </div>
   )

@@ -73,7 +73,7 @@ export default function Hero() {
             </motion.p>
             <SplitHeading as="h1" immediate delay={0.25} text={'Everything You Need.\nAll in One Place.'} className="h-display mt-5 text-navy-900" />
             <motion.p {...fade(0.9)} className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              From everyday essentials and food delivery to home services and rentals — discover a smarter way to access everything your city offers with Apnazo.
+              From fresh groceries and everyday essentials to food delivery, home services and rentals — discover a smarter way to access everything your city offers with Apnazo.
             </motion.p>
             <motion.div {...fade(1.1)} className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" variant="primary" arrow onClick={() => scrollToId('services')}>Explore Apnazo</Button>

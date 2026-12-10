@@ -13,7 +13,7 @@ const features: F[] = [
   { t: 'Connected Marketplace', d: 'Customers, businesses and providers meet in one connected local ecosystem.', I: Network, cls: 'lg:col-span-4', tone: 'navy' },
   { t: 'Flexible Rental Options', d: 'Access equipment, tools and products for exactly the time you need them.', I: Repeat, cls: 'lg:col-span-4', img: 'rent-tools', alt: 'Tools and a workbench seen from above', tone: 'img' },
 ]
-const learn: F = { t: 'Daily Needs Made Easy', d: 'Stock up on groceries and everyday basics from stores near you.', I: ShoppingBasket, cls: 'lg:col-span-12', img: 'shop-aisle', alt: 'A supermarket aisle stocked with everyday household products', tone: 'img' }
+const learn: F = { t: 'Groceries & Daily Needs Made Easy', d: 'Stock up on fresh produce, kirana staples and everyday household basics from stores near you.', I: ShoppingBasket, cls: 'lg:col-span-12', img: 'shop-aisle', alt: 'A supermarket aisle stocked with everyday household products', tone: 'img' }
 
 function Card({ f, i }: { f: F; i: number }) {
   const dark = f.tone !== 'light'

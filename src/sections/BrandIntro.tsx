@@ -31,7 +31,7 @@ export default function BrandIntro() {
         <div className="lg:col-span-5">
           <Reveal><p className="flex items-center gap-3"><span className="eyebrow text-coral-500">About Apnazo</span><ComingSoon /></p></Reveal>
           <div id="about-title" className="mt-4"><SplitHeading text={'One Platform.\nEndless Possibilities.'} className="h-section text-navy-900" /></div>
-          <Reveal delay={0.1}><p className="mt-6 text-lg leading-relaxed text-muted">Apnazo brings your city's everyday needs into one connected ecosystem. Discover products, book trusted services, rent equipment and stock up on daily needs — all through one convenient platform.</p></Reveal>
+          <Reveal delay={0.1}><p className="mt-6 text-lg leading-relaxed text-muted">Apnazo brings your city's everyday needs into one connected ecosystem. Order fresh groceries, discover local products, book trusted services and rent equipment — all through one convenient platform.</p></Reveal>
           <Reveal delay={0.2} className="mt-10"><Network /></Reveal>
         </div>
 
