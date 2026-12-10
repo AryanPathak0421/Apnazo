@@ -1,29 +1,46 @@
-import { useId } from 'react'
+import logoMark from '../../assets/logo-mark.webp'
+import logoWordmark from '../../assets/logo-wordmark.webp'
 
-export function LogoMark({ size = 36 }: { size?: number }) {
-  const id = useId()
+const MARK_RATIO = 395 / 297
+const WORD_RATIO = 747 / 183
+
+/** Apnazo emblem mark (ribbon A, swoosh, and cart). */
+export function LogoMark({ size = 36, className = '' }: { size?: number; className?: string }) {
+  const width = Math.round(size * MARK_RATIO)
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3a74ff" />
-          <stop offset="1" stopColor="#0a2a75" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="13" fill={`url(#${id})`} />
-      <path d="M12 35 24 11l12 24" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24" cy="29" r="3.6" fill="#ff7a00" />
-    </svg>
+    <img
+      src={logoMark}
+      alt=""
+      aria-hidden="true"
+      width={width}
+      height={size}
+      style={{ height: size, width: 'auto' }}
+      className={`block shrink-0 object-contain select-none ${className}`}
+      decoding="async"
+      draggable={false}
+    />
   )
 }
 
-export function Logo({ light = false, size = 36 }: { light?: boolean; size?: number }) {
+/** Full horizontal Apnazo brand logo (emblem + wordmark). */
+export function Logo({ light = false, size = 36, className = '' }: { light?: boolean; size?: number; className?: string }) {
+  const wordHeight = Math.round(size * 0.72)
+  const wordWidth = Math.round(wordHeight * WORD_RATIO)
   return (
-    <span className="inline-flex items-center gap-2.5" aria-label="Apnazo">
+    <span
+      className={`inline-flex items-center gap-2 ${light ? 'rounded-2xl bg-white px-3.5 py-2 shadow-lg ring-1 ring-white/15' : ''} ${className}`}
+    >
       <LogoMark size={size} />
-      <span className={`font-display text-[1.45rem] font-extrabold leading-none tracking-tight ${light ? 'text-white' : 'text-navy-900'}`}>
-        Apna<span className="text-coral-500">zo</span>
-      </span>
+      <img
+        src={logoWordmark}
+        alt="Apnazo"
+        width={wordWidth}
+        height={wordHeight}
+        style={{ height: wordHeight, width: 'auto' }}
+        className="block shrink-0 object-contain select-none"
+        decoding="async"
+        draggable={false}
+      />
     </span>
   )
 }

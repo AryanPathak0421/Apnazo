@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Users, Store, Wrench } from 'lucide-react'
+import { LogoMark } from './Logo'
 
 const nodes = [
   { l: 'Customers', x: 14, y: 50, I: Users, c: 'bg-electric-500' },
@@ -21,8 +22,8 @@ export function Network() {
             </g>
           ))}
         </svg>
-        <motion.div className="absolute left-1/2 top-1/2 flex h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-electric-500 to-navy-800 font-display text-[clamp(.6rem,1.6vw,.85rem)] font-bold text-white shadow-lg" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 200, damping: 16 }}>
-          Apnazo
+        <motion.div className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white p-2.5 shadow-lg ring-2 ring-electric-500/20 sm:h-20 sm:w-20" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 200, damping: 16 }}>
+          <LogoMark size={38} className="!h-[72%] !w-auto" />
         </motion.div>
         {nodes.map((n, i) => (
           <motion.div key={n.l} className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1" style={{ left: `${n.x}%`, top: `${n.y}%` }} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.2, type: 'spring', stiffness: 220, damping: 18 }}>
